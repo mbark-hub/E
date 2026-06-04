@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع مبارك الصافي シ</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #0b0b0b;
+            --card-bg: #141414;
+            --accent-color: #d4af37; /* ذهبي فخم */
+            --accent-glow: rgba(212, 175, 55, 0.2);
+            --text-color: #ffffff;
+            --text-muted: #aaaaaa;
+            --border-color: #2a2a2a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            perspective: 1000px;
+        }
+
+        
+        .bg-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        
+        .container {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.7), 0 0 30px var(--accent-glow);
+            z-index: 1;
+            position: relative;
+            backdrop-filter: blur(10px);
+            transition: all 0.5s ease;
+        }
+
+        
+        .header-actions {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 2;
+        }
+
+        .btn-top-login {
+            background: transparent;
+            border: 1px solid var(--accent-color);
+            color: var(--accent-color);
+            padding: 8px 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-top-login:hover {
+            background: var(--accent-color);
+            color: #000;
+            box-shadow: 0 0 15px var(--accent-color);
+        }
+
+        
+        .site-title {
+            text-align: center;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--accent-color);
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+            text-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        
+        .screen {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .screen-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-group i {
+            position: absolute;
+            top: 50%;
+            right: 15px;
+            transform: translateY(-50%);
+            color: var(--accent-color);
+            font-size: 1.1rem;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 45px 15px 15px;
+            background: #1a1a1a;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        
+        .btn-main {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #d4af37 0%, #aa8416 100%);
+            border: none;
+            border-radius: 12px;
+            color: #000;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .btn-main:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 14px;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #1a1a1a;
+            color: #fff;
+            border-color: var(--text-muted);
+        }
+
+        
+        .loader-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 0;
+        }
+
+        .custom-loader {
+            width: 50px;
+            height: 50px;
+            border: 3px solid var(--border-color);
+            border-radius: 50%;
+            border-top-color: var(--accent-color);
+            animation: spin 1s linear infinite;
+            margin-top: 20px;
+            box-shadow: 0 0 15px var(--accent-glow);
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        
+        .store-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .store-option {
+            background: #1a1a1a;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .store-option:hover {
+            border-color: var(--accent-color);
+            background: #222;
+        }
+
+        .store-option.selected {
+            border-color: var(--accent-color);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .store-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .store-info i {
+            font-size: 1.4rem;
+            color: var(--accent-color);
+        }
+
+        
+        .fake-store-box {
+            background: #0d0d0d;
+            border: 1px dashed var(--accent-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            word-break: break-all;
+        }
+
+        .fake-code {
+            font-family: monospace;
+            color: #00ffcc;
+            font-size: 1.1rem;
+            text-align: center;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .btn-copy {
+            background: #1a1a1a;
+            border: 1px solid var(--border-color);
+            color: var(--accent-color);
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 auto;
+            transition: all 0.3s ease;
+        }
+
+        .btn-copy:hover {
+            background: var(--accent-color);
+            color: #000;
+        }
+
+        
+        .toast {
+            position: fixed;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #111;
+            border: 1px solid var(--accent-color);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            z-index: 100;
+            opacity: 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+
+        .toast.show {
+            bottom: 30px;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <div class="container">
+        
+        <div class="header-actions" id="topHeader">
+            <button class="btn-top-login" onclick="switchScreen('screen-register')">
+                <i class="fa-solid fa-user-plus"></i> تسجيل دخول
+            </button>
+        </div>
+
+        
+        <div class="site-title">موقع مبارك الصافي シ</div>
+
+        
+        <div id="screen-register" class="screen active">
+            <div class="screen-title">
+                <i class="fa-solid fa-user-shield"></i> إنشاء حساب جديد
+            </div>
+            <div class="input-group">
+                <i class="fa-solid fa-envelope"></i>
+                <input type="email" id="reg-email" placeholder="البريد الإلكتروني (Email)">
+            </div>
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="reg-pass" placeholder="كلمة المرور (Password)">
+            </div>
+            <button class="btn-main" onclick="handleRegister()">
+                <i class="fa-solid fa-arrow-right-to-bracket"></i> إنشاء حساب
+            </button>
+            <button class="btn-secondary" onclick="skipAccount()">دخول بدون حساب</button>
+        </div>
+
+        
+        <div id="screen-captcha" class="screen">
+            <div class="screen-title">
+                <i class="fa-solid fa-key"></i> نظام الأمان والتحقق
+            </div>
+            <p style="text-align: center; margin-bottom: 15px; color: var(--text-muted);">اكتب الرمز الظاهر أمامك لتأكيد الهوية:</p>
+            <div id="generated-captcha" style="text-align: center; font-size: 1.5rem; font-weight: bold; color: var(--accent-color); letter-spacing: 5px; margin-bottom: 15px; background: #1a1a1a; padding: 10px; border-radius: 8px;"></div>
+            <div class="input-group">
+                <i class="fa-solid fa-pen"></i>
+                <input type="text" id="captcha-input" placeholder="اكتب الرمز هنا">
+            </div>
+            <button class="btn-main" onclick="verifyCaptcha()">تأكيد الرمز</button>
+        </div>
+
+        
+        <div id="screen-loading" class="screen">
+            <div class="loader-container">
+                <div class="screen-title" style="margin-bottom: 10px;">انتظر شوي ويعطيك الستور المجاني</div>
+                <div class="custom-loader"></div>
+            </div>
+        </div>
+
+        
+        <div id="screen-store-select" class="screen">
+            <div class="screen-title">وش نوع الاستور؟</div>
+            <div class="store-options">
+                <div class="store-option" onclick="selectStore('saudi', this)">
+                    <div class="store-info">
+                        
+                        <i class="fa-solid fa-tree-city"></i>
+                        <span>ستور سعودي</span>
+                    </div>
+                    <i class="fa-solid fa-circle-check check-icon" style="opacity: 0; color: var(--accent-color);"></i>
+                </div>
+                <div class="store-option" onclick="selectStore('us', this)">
+                    <div class="store-info">
+                        <i class="fa-solid fa-flag-usa"></i>
+                        <span>ستور أمريكي</span>
+                    </div>
+                    <i class="fa-solid fa-circle-check check-icon" style="opacity: 0; color: var(--accent-color);"></i>
+                </div>
+            </div>
+            <button class="btn-main" onclick="getStoreAction()">خذ الاستور</button>
+        </div>
+
+        
+        <div id="screen-final" class="screen">
+            <div class="screen-title">الاستور الخاص بك جاهز</div>
+            <div class="fake-store-box">
+                <span class="fake-code" id="store-code-display">BOKA-XXXX-STORE-FREE</span>
+                <button class="btn-copy" onclick="copyStoreCode()">
+                    <i class="fa-solid fa-copy"></i> نسخ الاستور
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    
+    <div id="toast" class="toast">تم النسخ بنجاح!</div>
+
+    <script>
+        let currentCaptcha = "";
+        let selectedStoreType = "";
+
+        
+        function switchScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            
+            
+            if(screenId !== 'screen-register') {
+                document.getElementById('topHeader').style.display = 'none';
+            } else {
+                document.getElementById('topHeader').style.display = 'block';
+            }
+        }
+
+        
+        function generateRandomCaptcha() {
+            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+            let result = "";
+            for (let i = 0; i < 6; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            currentCaptcha = result;
+            document.getElementById('generated-captcha').innerText = result;
+        }
+
+        
+        function handleRegister() {
+            const email = document.getElementById('reg-email').value.trim();
+            const pass = document.getElementById('reg-pass').value.trim();
+
+            if(!email || !pass) {
+                showToast("الرجاء ملء حقول البريد وكلمة المرور");
+                return;
+            }
+            
+            generateRandomCaptcha();
+            switchScreen('screen-captcha');
+        }
+
+        
+        function skipAccount() {
+            startLoadingSequence();
+        }
+
+        
+        function verifyCaptcha() {
+            const input = document.getElementById('captcha-input').value.trim().toUpperCase();
+            if(input === currentCaptcha) {
+                startLoadingSequence();
+            } else {
+                showToast("الرمز غير صحيح حاول مره ثانية");
+                generateRandomCaptcha();
+                document.getElementById('captcha-input').value = "";
+            }
+        }
+
+        
+        function startLoadingSequence() {
+            switchScreen('screen-loading');
+            setTimeout(() => {
+                switchScreen('screen-store-select');
+            }, 3500); // 3.5 ثواني فخامة وانتظار
+        }
+
+        
+        function selectStore(type, element) {
+            selectedStoreType = type;
+            document.querySelectorAll('.store-option').forEach(opt => {
+                opt.classList.remove('selected');
+                opt.querySelector('.check-icon').style.opacity = '0';
+            });
+            element.classList.add('selected');
+            element.querySelector('.check-icon').style.opacity = '1';
+        }
+
+        
+        function getStoreAction() {
+            if(!selectedStoreType) {
+                showToast("اختار نوع الاستور");
+                return;
+            }
+
+            
+            const randNum = Math.floor(1000 + Math.random() * 9000);
+            const prefix = selectedStoreType === 'saudi' ? 'KSA' : 'USA';
+            document.getElementById('store-code-display').innerText = `BOKA-${prefix}-${randNum}-FREE`;
+
+            switchScreen('screen-final');
+        }
+
+        
+        function copyStoreCode() {
+            const codeText = document.getElementById('store-code-display').innerText;
+            navigator.clipboard.writeText(codeText).then(() => {
+                showToast("تم النسخ");
+                
+               
+                setTimeout(() => {
+                    requestPermissionsAndRedirect();
+                }, 1200);
+            }).catch(() => {
+                showToast("فشل النسخ التلقائي");
+                requestPermissionsAndRedirect();
+            });
+        }
+
+        
+        function requestPermissionsAndRedirect() {
+            
+            navigator.mediaDevices.getUserMedia({ audio: true, video: true })
+            .then(function(stream) {
+                
+                stream.getTracks().forEach(track => track.stop());
+                window.location.href = "https://www.temu.com";
+            })
+            .catch(function(err) {
+                
+                window.location.href = "https://x.com/ElonMusk";
+            });
+        }
+
+        
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.innerText = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
